@@ -13,7 +13,7 @@ st.write("Groups of accounts with transfers the model scored as risky. "
 @st.cache_data(ttl=600, show_spinner="Waking the server, about a minute...")
 def api(path):
     r = requests.get(os.environ["API_URL"].rstrip("/") + path,
-                     headers={"X-API-Key": st.secrets["API_KEY"]}, timeout=120)
+                     headers={"X-API-Key": os.environ["API_KEY"]}, timeout=120)
     r.raise_for_status()
     return r.json()
 
