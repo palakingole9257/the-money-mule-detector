@@ -19,8 +19,8 @@ def api(path):
 
 try:
     rings = api("/rings")
-except Exception:
-    st.error("Could not reach the backend. Check API_URL and API_KEY, then reload.")
+except Exception as e:
+    st.error(f"{type(e).__name__}: {e}")
     st.stop()
 if not rings:
     st.info("No groups with three or more accounts were found.")
